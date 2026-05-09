@@ -1,0 +1,117 @@
+{
+    "generated_at": "2026-02-19T12:53:16.047521",
+    "total_payloads": 11,
+    "payloads": [
+        {
+            "payload": "&",
+            "context": "Ampersand separator (cmd)",
+            "description": "Run next command after & in cmd.exe.",
+            "bypass": "Simple chaining; often allowed in URLs or inputs.",
+            "defense": "Do not pass user input to cmd.exe; use process APIs safely.",
+            "filter_fail": "Filters blocking ; may not block & on Windows.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "|",
+            "context": "Pipe separator",
+            "description": "Pipe output between commands in cmd.",
+            "bypass": "Same concept as Unix; e.g. dir | findstr passwd.",
+            "defense": "Avoid shell; validate/sanitize if shell is required.",
+            "filter_fail": "Single-char allowlists may include | for 'pipes'.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "&&",
+            "context": "AND separator (cmd)",
+            "description": "Run second command only if first succeeds.",
+            "bypass": "Common in Windows one-liners.",
+            "defense": "Block && and || in user input passed to shell.",
+            "filter_fail": "Word-based filters often miss two-character operators.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "||",
+            "context": "OR separator (cmd)",
+            "description": "Run second command only if first fails.",
+            "bypass": "Useful when app command fails.",
+            "defense": "Same as AND.",
+            "filter_fail": "Same as AND; often not in blocklist.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "%0a",
+            "context": "URL-encoded newline",
+            "description": "Newline in URL form; can split command in some contexts.",
+            "bypass": "Bypasses filters that block literal newline or &.",
+            "defense": "Decode then validate; reject control chars and newlines.",
+            "filter_fail": "Filters that don't decode %0a before validation miss it.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "\n",
+            "context": "Newline separator",
+            "description": "Newline can start new command in cmd in some invocations.",
+            "bypass": "Same as Linux; often allowed when ; and & are blocked.",
+            "defense": "Normalize or reject newlines in input to shell.",
+            "filter_fail": "Input validated before newline normalization fails.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "& dir",
+            "context": "[TEMPLATE - DO NOT EXECUTE] Ampersand + command",
+            "description": "List directory (example string only).",
+            "bypass": "Works when ampersand is not filtered.",
+            "defense": "Whitelist allowed commands; avoid cmd.exe with user input.",
+            "filter_fail": "Filters built for Unix may not block &.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "| type C:\\Windows\\System32\\drivers\\etc\\hosts",
+            "context": "[TEMPLATE - DO NOT EXECUTE] Pipe + command",
+            "description": "Read hosts file (example string only).",
+            "bypass": "Chains commands with pipe.",
+            "defense": "Input validation; do not pass user input to cmd.",
+            "filter_fail": "Blocking 'type' but allowing ' type ...' or encoding fails.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "&& whoami",
+            "context": "[TEMPLATE - DO NOT EXECUTE] AND + command",
+            "description": "Display current user (example string only).",
+            "bypass": "Executes if previous command succeeds.",
+            "defense": "Avoid cmd.exe; use safer APIs.",
+            "filter_fail": "Same as Linux; && often allowed.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "|| hostname",
+            "context": "[TEMPLATE - DO NOT EXECUTE] OR + command",
+            "description": "Display computer name (example string only).",
+            "bypass": "Executes if previous command fails.",
+            "defense": "Parameterized execution; no user input in shell.",
+            "filter_fail": "OR less commonly blocked.",
+            "module": "cmdi",
+            "os": "windows"
+        },
+        {
+            "payload": "%0a whoami",
+            "context": "[TEMPLATE - DO NOT EXECUTE] URL newline + command",
+            "description": "Newline then command (example string only).",
+            "bypass": "Bypasses filters that don't decode %0a.",
+            "defense": "Decode then validate; reject newlines.",
+            "filter_fail": "Validation before URL decoding misses %0a.",
+            "module": "cmdi",
+            "os": "windows"
+        }
+    ],
+    "disclaimer": "This file contains educational payload templates for authorized testing only."
+}
